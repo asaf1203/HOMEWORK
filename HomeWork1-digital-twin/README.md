@@ -23,6 +23,12 @@ to `.env` and fill in the applicable values. Never put a real key in
 
 ## Run
 
+Start Ollama in a separate terminal:
+
+```bash
+ollama serve
+```
+
 From this `HomeWork` directory:
 
 ```bash

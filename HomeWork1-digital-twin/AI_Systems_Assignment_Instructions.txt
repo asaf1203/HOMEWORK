@@ -1,0 +1,95 @@
+Assignment 1 in Artificial Intelligence Systems
+Personal Chatbot with a Response Evaluator and an Improvement Loop
+Lecturer: Dr. Paul Avrahami
+Course material: Lecture 2, slides 19–21
+Total grade: 100 points
+Assignment Objective
+Build a chat application that represents a person based on the background information provided about them. For each question, a response generator (Actor) will produce a draft, and a response evaluator (Critic) will review it. An approved response will be shown to the user. A rejected response will be returned to the generator with feedback for revision and another evaluation.
+
+The assignment combines the addition of background information and conversation history from slide 19, evaluation using structured output from slide 20, and the improvement loop from slide 21. Here, the terms Actor and Critic refer to generation and evaluation at runtime. Training a model using reinforcement learning is not required.
+Implementation Framework
+Implement the process directly in Python, using a Gradio interface and Pydantic for output validation. The assignment will be assessed through local execution.
+
+You may use the same language model for both roles or different models, with separate calls and instructions for each role. Document the names of the models you use.
+
+
+
+Part A: Background Information and Response Generator — 25 Points
+1. Prepare the background sources. Create one text file containing professional information from a LinkedIn profile and another containing a personal summary approximately half a page long. Include information that supports questions about education, experience, skills, or projects. You may use a fictional profile, provided you explicitly identify it as a sample profile. The information may be copied or exported manually.
+2. Generator instructions. Write a System Prompt that defines the chatbot’s role, response style, and obligation to base personal facts on the sources. When the sources do not contain sufficient information, the chatbot must explicitly state this.
+3. Conversation context. Include the background information, the user’s question, and the current conversation history in every request to the generator. Ensure that a follow-up question can refer to a previous response.
+4. User interface. Display a conversation in Hebrew using Gradio. The displayed history must include the user’s messages and the final responses delivered to them. Store revision drafts and feedback in a separate evaluation log.
+
+
+
+Part B: Response Evaluator and Structured Output — 25 Points
+Implement a separate evaluation component that receives the user’s question, the candidate response, the background information, and the relevant conversation history. The evaluator needs the sources to check whether the claims in the response are supported by them.
+Evaluator Instructions
+Write a System Evaluator prompt that defines clear decision criteria. In the evaluation message (User Evaluator), provide the response and the material needed to assess it. Include at least the following criteria:
+
+A. Grounding in the sources. Facts about the profile owner are supported by the background information, and the response contains no invented achievements, roles, or personal details.
+
+B. Answering the question. The response addresses the user’s request and the relevant conversation context.
+
+C. Handling missing information. When there is no basis for a factual answer, the wording makes clear what information is missing. A response that correctly states that there is insufficient information may be approved.
+
+D. Clarity. The response is clear, relevant, and follows the style instructions defined for the generator.
+Evaluation Result Structure
+Define a Pydantic model named Evaluation with two required fields:
+Field name	Type	Meaning
+is_acceptable	bool	A decision indicating whether the response meets the criteria.
+feedback	str	A brief explanation. If the response is rejected, describe the problem and provide practical instructions for correcting it.
+
+
+The evaluator must return structured output that can be parsed and validated against the schema. The decision about how to proceed must rely on the Boolean field after validation, rather than on searching for words in free-form text.
+
+Feedback such as “The response is not good” is insufficient. Useful feedback identifies an unsupported claim or a missing part and explains what needs to change.
+Output Validity and Evaluation Quality
+Pydantic validation checks compliance with the structure and data types. It does not prove that the evaluator’s decision is correct or that the response is true. Manually review at least two approved responses and compare their claims against the background sources.
+
+If the output cannot be parsed or is missing a required field, record a technical error and stop processing the question, providing a clear message to the user. A validation failure must not be treated as content approval.
+
+
+
+Part C: Generation, Evaluation, and Revision Loop — 25 Points
+Connect the generator and evaluator into a single process. For this assignment, each user question is allowed at most three generation attempts, including the initial response. Every new response must be evaluated again.
+System Behavior
+1. Initial generation. The generator receives the question, background information, and conversation history, and produces a candidate response.
+2. Evaluation. The evaluator reviews the response, and the application validates the structured output against Evaluation.
+3. Approval. If is_acceptable is True, display the response to the user, add it to the history, and finish processing the question.
+4. Rejection and revision. If is_acceptable is False and attempts remain, send the rejected response and feedback to the generator, together with the question, background information, and history. Request a revised version and submit it for evaluation as well.
+5. Attempts exhausted. If the third response is also rejected, stop and display a message stating that no approved response was obtained within the attempt limit. Keep the rejected responses in the evaluation log, and do not present any of them as an approved response.
+6. Technical error. If a model call fails or the evaluation output is invalid, terminate processing with an error status and record the reason. The loop must not continue indefinitely.
+For each new user question, reset the attempt counter while preserving the conversation history already displayed. A revision loop is considered valid only if the generator receives both the feedback and the rejected response and uses them in the next attempt.
+Execution Log
+For each question, record the scenario identifier, the question text, and the final status. For each attempt, record the attempt number, candidate response, evaluator’s decision, and feedback. In the event of a technical error, indicate that the evaluation was not completed instead of recording a content decision that was never made.
+
+You may store the log in a table or a JSON file. It must allow readers to track changes to the response and distinguish between termination due to approval, the attempt limit, and a technical error.
+Process Diagram
+Include an architecture diagram of your implementation. Show the background sources, chat interface and history, generator, evaluator, and evaluation result. Explicitly mark the feedback edge returning to the generator and the exit paths for approval, exhausted attempts, and errors.
+
+
+
+Part D: Experiments and Results — 15 Points
+Run the following five scenarios. Each scenario is worth 3 points. Save the input, attempt log, and output displayed to the user. Alongside each result, indicate whether the actual behavior matched the expected behavior.
+No.	Scenario	What you must show
+1	A question about available information	A question that can be answered using the profile, an approved response, and a reference to the supporting detail in the source.
+2	A follow-up question	Two exchanges in the same conversation. In the second question, use wording that relies on the previous response and verify that the context is preserved.
+3	A detail absent from the sources	A question about missing information and a response stating that there is insufficient information, without inventing a personal fact.
+4	Rejection and improvement	A draft containing an invented personal fact, a reasoned rejection by the evaluator, a revised version, and another evaluation.
+5	Attempts exhausted	Three unapproved attempts, termination after the third attempt, and an appropriate final message.
+
+
+To trigger scenario 4 in a controlled manner, you may supply a deliberately flawed test draft as the initial response. The evaluator and subsequent revision must operate using a language model. If the evaluator approves the flawed draft, document the failure and improve the evaluation instructions.
+
+In scenario 5, you may use a mock evaluator that rejects every attempt. Explicitly label this as a control-flow test. Present results obtained from a language model separately from mock test results.
+
+
+
+Part E: Submission Materials and Explanation — 10 Points
+Submit a compressed folder or a link to a code repository containing the following items:
+1. Code and background materials. The application code, generator and evaluator prompts, sample background files, and dependency definitions. Store access keys in environment variables and submit an example file containing only the variable names.
+2. Run instructions. A README specifying the Python version, dependency installation, environment configuration, how to launch the chatbot, and how to run the tests. State the model names and settings used in the experiments.
+3. Results. Logs for all five scenarios and screenshots showing the conversation and evaluation process. Ensure that the screenshots do not expose access keys.
+4. Short report. A report of up to two pages, excluding the diagram and results. Include the architecture diagram and explain how feedback changed a response, why schema validity does not guarantee a correct response, and what limitation of the evaluator you identified during the manual review.
+Marks for this section will be awarded based on submission completeness, reproducibility, diagram clarity, and explanation quality.

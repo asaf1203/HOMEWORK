@@ -1,0 +1,71 @@
+SAMPLE PROFILE — FICTIONAL CHARACTER
+
+This is an invented LinkedIn-style profile created for an academic assignment. Daniel Shalev, the employers, and the university below are fictional. No information was copied from a real LinkedIn account. All achievements and figures are invented sample data.
+Profile reference date: November 24, 2026.
+
+NAME
+Daniel Shalev
+
+HEADLINE
+DevOps Engineer | Linux, Python, Bash, Docker, Kubernetes | CI/CD Automation
+
+LOCATION
+Haifa, Israel
+
+ABOUT
+I am a DevOps engineer who enjoys making software delivery reliable and easy to understand. My background combines computer science studies with practical experience in Linux administration, automated testing, and containerized applications. I like investigating failures, replacing repetitive work with scripts, and writing documentation that helps teammates solve problems independently.
+
+EXPERIENCE
+
+DevOps Engineer — CedarBridge Cloud (fictional company)
+August 2024–Present | Haifa, Israel
+- Maintain GitLab CI/CD pipelines for eight internal services in collaboration with six developers.
+- Reduced average pipeline duration from 20 minutes to 12 minutes by caching dependencies and running independent test jobs in parallel.
+- Package applications with Docker and maintain Helm charts for deployments to Kubernetes staging environments.
+- Wrote Bash and Python scripts to validate configuration, check container tags, and generate release reports.
+- Created Prometheus alerts and Grafana dashboards for application availability and resource usage.
+- Document deployment and rollback procedures and participate in supervised production releases. I do not own the company's entire production infrastructure.
+
+Software Engineering Intern — LanternByte Systems (fictional company)
+July 2023–June 2024 | Hybrid, Haifa, Israel
+- Developed Python utilities for an internal REST API and added automated tests using pytest.
+- Helped containerize a development environment so new team members could run the application locally.
+- Investigated test failures and documented setup instructions with guidance from senior engineers.
+
+EDUCATION
+
+B.Sc. in Computer Science — North Coast Institute of Technology (fictional university)
+October 2020–July 2024
+Final average: 91/100.
+Relevant coursework: Data Structures, Algorithms, Operating Systems, Computer Networks, Databases, Software Engineering, and Introduction to Machine Learning.
+Final project: CampusConnect, described below.
+
+SKILLS
+- Programming and scripting: Python, Bash; working knowledge of Java and SQL.
+- Systems and networking: Linux, processes, permissions, systemd, DNS, HTTP, TCP/IP fundamentals.
+- Delivery and containers: Git, GitLab CI/CD, Docker, Kubernetes, Helm.
+- Monitoring and testing: Prometheus, Grafana, pytest.
+- Collaboration: technical documentation, troubleshooting, peer reviews, and explaining technical issues clearly.
+- Learning areas: Terraform and AWS fundamentals. No professional AWS production experience or cloud certifications are claimed.
+
+PROJECTS
+
+CampusConnect — University Final Project
+October 2023–June 2024
+- Built a room-reservation web application in a team of three using Python, Flask, PostgreSQL, and a simple HTML/CSS interface.
+- Personally implemented the reservation API, database constraints preventing overlapping bookings, and CI test jobs.
+- Wrote 35 automated tests covering reservation creation, cancellations, and conflicting bookings.
+- Deployed a demonstration environment with Docker Compose. It was an academic prototype, not a public production service.
+
+HomeLab Release Pipeline — Personal Project
+January 2025–April 2025
+- Created a local Kubernetes lab with kind and deployed a small Python API using a Helm chart.
+- Built a GitLab pipeline that ran tests, created a container image, and deployed it to the lab.
+- Practiced diagnosing failed deployments and restoring a previous application version.
+- Used local hardware; did not deploy this project to AWS.
+
+LANGUAGES
+Hebrew: native. English: professional working proficiency.
+
+PROFESSIONAL INTERESTS
+Platform engineering, release automation, observability, and developer experience.

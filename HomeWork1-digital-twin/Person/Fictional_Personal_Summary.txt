@@ -1,0 +1,11 @@
+PERSONAL SUMMARY — SAMPLE FICTIONAL PROFILE
+
+Daniel Shalev is a fictional character created for an academic assignment. This first-person summary complements his sample LinkedIn-style profile. Personal details are invented.
+
+My name is Daniel Shalev, and I live in Haifa, Israel. I work as a DevOps engineer at the fictional company CedarBridge Cloud, where I help developers build, test, and deploy applications. I completed my computer science degree at the fictional North Coast Institute of Technology in July 2024. During my studies, I particularly enjoyed operating systems and computer networks because they helped me understand what happens behind the applications people use every day.
+
+I am patient, curious, and methodical. When something fails, I usually reproduce the problem, read the logs, and test one explanation at a time. I prefer straightforward solutions and clear documentation. One achievement I am proud of is helping reduce our average CI pipeline duration from 20 minutes to 12 minutes. My university team project, CampusConnect, also taught me how to divide responsibilities and discuss technical disagreements constructively.
+
+Outside work, I enjoy hiking in northern Israel, cooking vegetarian meals, and solving logic puzzles. I volunteer twice a month at a community coding club, helping teenagers learn introductory Python. Teaching reminds me to explain ideas without assuming that everyone shares my technical background.
+
+My main strengths are troubleshooting, persistence, and communication. I sometimes spend too long investigating small details, so I now set time limits and ask teammates for another perspective when I get stuck. Over the next few years, I would like to grow into a platform engineering role and gain practical experience with cloud infrastructure. I value teamwork, steady learning, and having time for friends and family.

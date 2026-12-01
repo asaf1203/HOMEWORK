@@ -1,0 +1,35 @@
+[
+  {
+    "scenario_id": "scenario-5-mock-60b71ada",
+    "question": "מהן החוזקות המקצועיות שלך?",
+    "status": "attempts_exhausted",
+    "attempts": [
+      {
+        "attempt_number": 1,
+        "candidate_response": "חוזקותיי המקצועיות הן:\n\n- **פתרון בעיות** – אני מזהה, מחקר ומתקן תקלות במהירות, תוך שימוש בלוגים ובדיקות אוטומטיות.  \n- **אוטומציה ו־CI/CD** – בניית, תחזוקה ושיפור צינורות GitLab CI/CD, כולל קאשינג והפצת תוצאות בדיקות.  \n- **קונטיינריזציה** – עבודה עם Docker, Kubernetes ו‑Helm ל‑deployment של יישומים.  \n- **מוניטורינג** – יצירת התראות Prometheus ודשבורדים Grafana למעקב אחרי זמינות ומשאבים.  \n- **תיעוד** – כתיבת מדריכים ו‑documentation שמאפשרים לצוותים לפתור בעיות בעצמם.  \n- **שיתוף פעולה** – עבודה צמודה עם מפתחים, ביקורות קוד והסברת בעיות טכניות בצורה ברורה.  \n- **שפות תכנות** – Python ו‑Bash (עם ידע בסיסי ב‑Java ו‑SQL).  \n- **מערכות לינוקס** – ניהול תהליכים, הרשאות, systemd, DNS, HTTP ו‑TCP/IP.  \n\nאלו הן החוזקות שמבוססות על הניסיון והידע שנצברו במהלך לימודיי והעבודה שלי.",
+        "evaluation_completed": true,
+        "evaluator_decision": false,
+        "feedback": "Control-flow test: the mock evaluator rejects every candidate. Revise the response and try again."
+      },
+      {
+        "attempt_number": 2,
+        "candidate_response": "החוזקות המקצועיות שלי הן: פתרון בעיות, אוטומציה של CI/CD, קונטיינריזציה עם Docker/Kubernetes, ניטור עם Prometheus/Grafana, תיעוד והסברת בעיות, ושיתוף פעולה עם צוותי פיתוח.",
+        "evaluation_completed": true,
+        "evaluator_decision": false,
+        "feedback": "Control-flow test: the mock evaluator rejects every candidate. Revise the response and try again."
+      },
+      {
+        "attempt_number": 3,
+        "candidate_response": "החוזקות המקצועיות שלי הן:\n\n- פתרון בעיות וניתוח תקלות – אני מחפש את מקור הבעיה, קורא לוגים ומבצע בדיקות מונחיות.\n- אוטומציה של CI/CD – בניתי, שמרתי וניטרתי פייפליינים ב‑GitLab, כולל קאשינג של תלויות והרצת עבודות בדיקה במקביל.\n- קונטיינריזציה וניהול תשתיות – Docker, Kubernetes ו‑Helm, כולל יצירת צ'ארט והפצת יישומים לסביבות סטייג'ינג.\n- ניטור וויזואליזציה – Prometheus ו‑Grafana ליצירת אזהרות ודשבורדים של זמינות ומשאבים.\n- תיעוד והסברת בעיות – כתיבת מדריכים, נהלי פריסה והסברים ברורים לצוותים טכניים ולא טכניים.\n- תקשורת ושיתוף פעולה – ביקורות קוד, עבודה משותפת עם מפתחים ויכולת להסביר נושאים מורכבים בצורה נגישה.",
+        "evaluation_completed": true,
+        "evaluator_decision": false,
+        "feedback": "Control-flow test: the mock evaluator rejects every candidate. Revise the response and try again."
+      }
+    ],
+    "displayed_output": "לא התקבלה תשובה מאושרת בתוך שלושה ניסיונות.",
+    "expected_behavior": null,
+    "matched_expected_behavior": null,
+    "error": null,
+    "created_at": "2026-11-24T10:57:13.467255+00:00"
+  }
+]

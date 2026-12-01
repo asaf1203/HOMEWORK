@@ -27,13 +27,46 @@ and three valid rejections end with an attempts-exhausted message.
 The Gradio interface displays only user messages and final delivered responses,
 with RTL styling for Hebrew. Drafts, decisions, feedback, and statuses are stored
 outside the UI in one JSON file per conversation under
-`results/conversations/`. The architecture diagram is provided separately in
-`architecture.md`.
+`results/conversations/`.
 
 Both roles used the local Ollama model `gpt-oss:latest` through an
 OpenAI-compatible endpoint. The Actor temperature was 0.2 and the Critic
 temperature was 0. Separate model names can be configured through environment
 variables.
+
+## Architecture diagram
+
+```mermaid
+flowchart TD
+    user[Hebrew chat user] --> ui[Gradio interface]
+    ui --> history[Approved conversation history]
+    professional[Professional profile source] --> generator[Actor generator]
+    personal[Personal summary source] --> generator
+    history --> generator
+    ui --> generator
+    generator --> candidate[Candidate response]
+    professional --> evaluator[Critic evaluator]
+    personal --> evaluator
+    history --> evaluator
+    ui --> evaluator
+    candidate --> evaluator
+    evaluator --> validation[Pydantic Evaluation validation]
+    validation -->|Invalid output or model failure| errorExit[Technical-error exit]
+    validation -->|is_acceptable true| approvalExit[Approved response exit]
+    approvalExit --> history
+    approvalExit --> ui
+    validation -->|is_acceptable false and attempts remain| feedback[Specific feedback]
+    feedback -->|Feedback and rejected draft| generator
+    validation -->|Third rejection| exhaustedExit[Attempts-exhausted exit]
+    errorExit --> log[JSON execution log]
+    approvalExit --> log
+    exhaustedExit --> log
+    errorExit --> ui
+    exhaustedExit --> ui
+```
+
+Only approved responses enter the model-visible conversation history. Rejected
+drafts and Critic feedback remain in the execution log.
 
 ## Effect of feedback
 
